@@ -26,7 +26,8 @@ if (ENTRY.trim().length === 0) {
 
 // The brief demands exactly two sentences, each doing horror work:
 // count the sentence-ending periods so a stray extra sentence can
-// never slip through silently.
+// never slip through silently. (A decimal point inside a number would
+// also count, so the entry text keeps its numbers spelled out.)
 const sentenceCount = (ENTRY.match(/\./g) ?? []).length;
 if (sentenceCount !== 2) {
   throw new Error(`Entry has ${sentenceCount} sentence-ending periods, expected 2.`);
